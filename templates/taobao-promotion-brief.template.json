@@ -1,0 +1,35 @@
+{
+  "platform": "淘宝 / 天猫",
+  "promotion_tool": "万相台无界 / 关键词推广 / 人群推广 / 全站推广 / 活动推广 / 其他",
+  "promotion_goal": "新品测款 / 爆款放量 / ROI收割 / 活动蓄水 / 清仓 / 拉新",
+  "store_stage": "新店 / 起量期 / 稳定期 / 转型期",
+  "product": {
+    "name": "",
+    "category": "",
+    "role": "新品 / 爆款候选 / 爆款 / 利润款 / 清仓款",
+    "price": "",
+    "cost": "",
+    "gross_margin": "",
+    "inventory": "",
+    "main_skus": []
+  },
+  "current_assets": {
+    "main_images_count": "",
+    "detail_page_ready": false,
+    "reviews_ready": false,
+    "buyer_show_ready": false,
+    "customer_service_script_ready": false
+  },
+  "current_data": {
+    "impressions": "",
+    "click_rate": "",
+    "cpc": "",
+    "add_to_cart_rate": "",
+    "conversion_rate": "",
+    "roi": "",
+    "refund_rate": "",
+    "daily_budget": ""
+  },
+  "current_problem": "",
+  "desired_output": "推广方案 / 计划搭建 / 数据诊断 / 复盘报告 / 日报 / PPT"
+}

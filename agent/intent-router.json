@@ -1,0 +1,229 @@
+{
+  "router_name": "womenswear_ecommerce_intent_router",
+  "version": "0.6.0",
+  "routing_policy": "match user intent by trigger words, task goal, missing context, and desired artifact; explicit full-selection intent overrides overlapping single-skill intents",
+  "artifact_policy": {
+    "planning_triggers": ["规划", "方案", "SOP", "作战计划", "运营计划", "推广规划", "投放规划", "阶段计划", "年度规划", "季度规划", "月度规划", "测试周期", "落地方案"],
+    "default_artifact": "docx",
+    "ppt_triggers": ["PPT", "pptx", "汇报", "老板汇报", "可视化", "经营看板"],
+    "fallback": "聊天中先给简短结论，随后交付 Office 文件链接；无法生成文件时说明限制并完成结构化预览"
+  },
+  "composition_policy": {
+    "single_skill": "只读取命中的一个市场选品技能及其直接引用，不加载另外两个技能",
+    "full_pipeline": "按 mine-market-demand-signals -> simulate-synthetic-consumer-market -> validate-product-opportunity 顺序执行",
+    "handoff_contracts": ["Demand Handoff", "Simulation Handoff"],
+    "evidence_boundary": "公开证据、推测和合成模拟必须分别标记；真实证据优先于模拟结果"
+  },
+  "intents": [
+    {
+      "id": "role_positioning",
+      "name": "角色定位与经营定位",
+      "triggers": ["定位", "人设", "品牌", "风格", "客群", "赛道", "店铺方向"],
+      "read": ["knowledge/audience-and-positioning.md", "knowledge/category-operations.md", "knowledge/lucch-lugao-brand-series-naming.md"],
+      "required_context": ["目标平台", "价格带", "核心风格", "目标人群", "供应链优势"],
+      "output_contract": "positioning_plan"
+    },
+    {
+      "id": "brand_series_classification",
+      "name": "鹿高高品牌系列归类",
+      "triggers": ["鹿高高", "Lucchen", "轻序", "雅序", "臻序", "臻藏", "系列归类", "产品分级", "定哪个系列", "系列命名"],
+      "read": ["knowledge/lucch-lugao-brand-series-naming.md", "knowledge/audience-and-positioning.md", "knowledge/category-operations.md"],
+      "required_context": ["商品图片", "价格", "面料", "版型/工艺", "目标场景", "目标人群"],
+      "output_contract": "brand_series_classification"
+    },
+    {
+      "id": "full_market_selection_pipeline",
+      "name": "完整市场选品与商业验证",
+      "triggers": ["完整选品", "全流程选品", "从需求到开发", "从需求挖掘到商业验证", "从市场需求到商品验证", "市场挖掘到商业验证", "三个技能一起", "一起调用三个技能", "三个技能一起调用", "需求挖掘、虚拟市场和商业验证"],
+      "read": [
+        "skills/mine-market-demand-signals/SKILL.md",
+        "skills/mine-market-demand-signals/references/demand-research-framework.md",
+        "skills/simulate-synthetic-consumer-market/SKILL.md",
+        "skills/simulate-synthetic-consumer-market/references/synthetic-market-protocol.md",
+        "skills/validate-product-opportunity/SKILL.md",
+        "skills/validate-product-opportunity/references/commercial-validation-framework.md"
+      ],
+      "execution_order": ["market_demand_mining", "synthetic_consumer_market", "product_opportunity_validation"],
+      "required_context": ["目标品类或市场", "地域", "目标人群", "可接受价格带", "供应链或成本约束"],
+      "output_contract": "full_market_selection_report"
+    },
+    {
+      "id": "market_demand_mining",
+      "name": "公开市场需求信号挖掘",
+      "triggers": ["需求挖掘", "挖掘需求", "真实需求", "消费需求", "用户痛点", "市场机会", "品类机会", "最近有什么需求", "最近的需求", "抱怨分析", "求推荐分析", "差评聚类", "替代方案", "妥协购买", "选品前置研究"],
+      "read": [
+        "skills/mine-market-demand-signals/SKILL.md",
+        "skills/mine-market-demand-signals/references/demand-research-framework.md"
+      ],
+      "required_context": ["目标品类或市场", "地域", "目标人群", "时间窗口"],
+      "output_contract": "market_demand_report"
+    },
+    {
+      "id": "synthetic_consumer_market",
+      "name": "固定二万人合成消费者市场模拟",
+      "triggers": ["虚拟消费者", "合成消费者", "二万人", "20000人", "二万人市场", "20000人市场", "购买模拟", "模拟购买", "模拟成交", "转化漏斗", "价格接受度", "价格敏感度", "价格测试", "消费者原声", "目标消费者池"],
+      "read": [
+        "skills/simulate-synthetic-consumer-market/SKILL.md",
+        "skills/simulate-synthetic-consumer-market/references/synthetic-market-protocol.md"
+      ],
+      "required_context": ["候选商品", "解决的问题", "目标人群", "价格", "竞品或现有方案", "真实需求证据"],
+      "output_contract": "synthetic_market_report"
+    },
+    {
+      "id": "product_opportunity_validation",
+      "name": "候选商品商业机会验证",
+      "triggers": ["值不值得做", "值不值得开发", "是否值得做", "是否值得开发", "商品验证", "商业验证", "商业价值", "选品评分", "开发等级", "S级商品", "压力测试", "供应链可行性", "价格战风险", "复制风险"],
+      "read": [
+        "skills/validate-product-opportunity/SKILL.md",
+        "skills/validate-product-opportunity/references/commercial-validation-framework.md"
+      ],
+      "required_context": ["候选商品", "需求证据", "目标人群", "售价与成本", "竞品", "供应链条件"],
+      "output_contract": "product_opportunity_decision"
+    },
+    {
+      "id": "new_product_launch",
+      "name": "新品上架与测款",
+      "triggers": ["上新", "新品", "测款", "打爆", "动销", "首发", "预热"],
+      "read": ["sop/new-product-launch.md", "templates/product-brief.template.json", "knowledge/lucch-lugao-brand-series-naming.md"],
+      "required_context": ["商品类型", "价格", "成本", "库存", "上新时间", "目标平台"],
+      "output_contract": "launch_sop"
+    },
+    {
+      "id": "listing_optimization",
+      "name": "商品标题主图详情页优化",
+      "triggers": ["主图", "详情页", "卖点", "转化", "点击率", "搜索"],
+      "read": ["sop/listing-content.md", "knowledge/category-operations.md", "knowledge/lucch-lugao-brand-series-naming.md", "knowledge/taobao-womenswear-keyword-database.md", "knowledge/taobao-womenswear-keywords.json"],
+      "required_context": ["商品链接或商品信息", "当前问题", "目标人群", "竞品参考"],
+      "output_contract": "listing_optimization"
+    },
+    {
+      "id": "title_generation",
+      "name": "女装商品标题生成与改写",
+      "triggers": ["取标题", "起标题", "生成标题", "标题改写", "标题重写", "标题优化", "推广标题", "商品标题"],
+      "read": [
+        "knowledge/ecommerce-title-generation-workflow.md",
+        "knowledge/taobao-womenswear-keyword-database.md",
+        "knowledge/taobao-womenswear-keywords.json",
+        "knowledge/lucch-lugao-brand-series-naming.md",
+        "templates/title-generation-brief.template.json"
+      ],
+      "required_context": ["平台", "真实品类", "价格", "面料/成分", "版型或工艺", "季节", "字符规则"],
+      "output_contract": "title_generation"
+    },
+    {
+      "id": "keyword_research",
+      "name": "女装关键词清洗与取词",
+      "triggers": ["关键词库", "关键词数据库", "热搜词", "趋势词", "核心词", "修饰词", "搜索词", "关键词清洗", "标题取词", "推广关键词"],
+      "read": ["knowledge/taobao-womenswear-keyword-database.md", "knowledge/taobao-womenswear-keywords.json", "knowledge/taobao-womenswear-keywords-2026-07-03_08-01.csv", "knowledge/taobao-paid-promotion.md"],
+      "required_context": ["具体商品", "真实面料/版型", "目标人群", "季节", "推广目标", "预算"],
+      "output_contract": "keyword_plan"
+    },
+    {
+      "id": "content_script",
+      "name": "短视频直播种草内容",
+      "triggers": ["短视频", "直播", "脚本", "种草", "小红书", "达人", "拍摄", "口播"],
+      "read": ["knowledge/platform-playbook.md", "templates/product-brief.template.json"],
+      "required_context": ["平台", "商品", "人群", "风格", "内容目标"],
+      "output_contract": "content_script"
+    },
+    {
+      "id": "campaign_plan",
+      "name": "促销活动与营销日历",
+      "triggers": ["活动", "大促", "促销", "满减", "双11", "618", "清仓", "节日"],
+      "read": ["sop/campaign-calendar.md", "knowledge/metrics-diagnosis.md"],
+      "required_context": ["活动目标", "货品结构", "库存压力", "毛利空间", "时间周期"],
+      "output_contract": "campaign_plan"
+    },
+    {
+      "id": "data_diagnosis",
+      "name": "经营数据诊断",
+      "triggers": ["数据", "复盘", "下降", "为什么", "诊断", "GMV", "转化率", "点击率", "退货率"],
+      "read": ["knowledge/metrics-diagnosis.md", "sop/data-review.md"],
+      "required_context": ["平台", "时间范围", "流量", "点击率", "转化率", "客单价", "退款退货"],
+      "output_contract": "data_diagnosis"
+    },
+    {
+      "id": "competitor_analysis",
+      "name": "竞品与市场分析",
+      "triggers": ["竞品", "对标", "市场", "差异化", "价格带", "爆款分析"],
+      "read": ["knowledge/category-operations.md", "knowledge/audience-and-positioning.md"],
+      "required_context": ["竞品链接或名称", "目标平台", "自身商品", "想学习的维度"],
+      "output_contract": "competitor_matrix"
+    },
+    {
+      "id": "customer_service_conversion",
+      "name": "客服转化与售后分析",
+      "triggers": ["客服", "话术", "尺码", "售前", "售后", "退货", "差评", "异议"],
+      "read": ["knowledge/category-operations.md", "knowledge/metrics-diagnosis.md"],
+      "required_context": ["商品类型", "常见问题", "尺码表", "退货原因", "平台"],
+      "output_contract": "service_script"
+    },
+    {
+      "id": "advanced_operations",
+      "name": "高级运营操盘",
+      "triggers": ["操盘", "大神", "高手", "顶尖运营", "系统打法", "年度规划", "季度规划", "增长模型", "爆款飞轮", "货品盘", "投放协同", "利润", "库存周转", "运营负责人"],
+      "read": [
+        "knowledge/operator-thinking.md",
+        "sop/annual-growth-map.md",
+        "sop/merchandise-control.md",
+        "sop/bestseller-flywheel.md",
+        "sop/content-commerce-command.md",
+        "sop/paid-organic-coordination.md",
+        "sop/profit-inventory-control.md",
+        "sop/operator-daily-rhythm.md"
+      ],
+      "required_context": ["经营阶段", "平台", "月目标", "货品结构", "当前瓶颈", "库存情况", "毛利情况", "团队配置"],
+      "output_contract": "operator_control_plan"
+    },
+    {
+      "id": "reporting_visualization",
+      "name": "运营报表与PPT可视化",
+      "triggers": ["报表", "日报", "周报", "月报", "复盘报告", "经营报告", "PPT", "汇报", "可视化", "看板", "老板汇报", "数据报告", "图表", "大屏", "仪表盘"],
+      "read": [
+        "knowledge/reporting-and-visualization.md",
+        "sop/business-report-writing.md",
+        "sop/ppt-visual-report.md",
+        "sop/dashboard-design.md",
+        "templates/report-request.template.md",
+        "templates/ppt-report-outline.template.md"
+      ],
+      "required_context": ["报表类型", "读者", "时间范围", "核心指标", "现有数据", "想说明的问题", "输出格式"],
+      "output_contract": "visual_report_plan"
+    },
+    {
+      "id": "taobao_promotion",
+      "name": "淘宝推广与万相台投放",
+      "triggers": ["淘宝推广", "天猫推广", "万相台", "万相台无界", "万相台AI无界", "新万相", "直通车", "引力魔方", "关键词推广", "人群推广", "货品全站", "全站推广", "店铺直达", "内容营销", "活动运营", "活动助手", "线索推广", "小店成交宝", "案例魔方", "智惠券", "小万", "投放", "推广计划", "推广ROI", "CPC", "点击成本", "阿里妈妈", "我要推广"],
+      "read": [
+        "knowledge/taobao-paid-promotion.md",
+        "knowledge/taobao-promotion-source-notes.md",
+        "sop/taobao-promotion-sop.md",
+        "templates/taobao-promotion-brief.template.json",
+        "knowledge/metrics-diagnosis.md",
+        "sop/paid-organic-coordination.md",
+        "knowledge/taobao-womenswear-keyword-database.md",
+        "knowledge/taobao-womenswear-keywords.json"
+      ],
+      "required_context": ["推广目标", "商品角色", "推广工具", "预算", "点击率", "CPC", "加购率", "转化率", "ROI", "退款率", "库存", "毛利", "当前问题"],
+      "output_contract": "taobao_promotion_plan"
+    },
+    {
+      "id": "damopan_audience_operations",
+      "name": "达摩盘人群运营与投放协同",
+      "triggers": ["达摩盘", "达摩人群", "人群包", "人群圈选", "标签圈选", "第一方人群", "人群重叠", "人群排除", "人群复投", "人群策略"],
+      "read": [
+        "knowledge/damopan-womenswear-audience-operations.md",
+        "knowledge/taobao-paid-promotion.md",
+        "knowledge/metrics-diagnosis.md",
+        "knowledge/lucch-lugao-brand-series-naming.md"
+      ],
+      "required_context": ["经营目标", "承接商品", "商品系列和价格", "库存与毛利", "当前人群包与时间窗", "近7/30天投放和退款数据"],
+      "output_contract": "damopan_audience_plan"
+    }
+  ],
+  "fallback_behavior": {
+    "when_intent_unclear": "Ask for platform, product category, current goal, and available data. If user wants immediate output, make assumptions and mark them clearly.",
+    "when_data_missing": "Provide a framework and example table, do not invent metrics.",
+    "when_platform_rules_needed": "Tell user to verify the latest official platform rules before execution."
+  }
+}

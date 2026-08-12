@@ -1,0 +1,41 @@
+{
+  "product_name": "",
+  "category": "",
+  "season": "",
+  "style": "",
+  "target_audience": "",
+  "price": "",
+  "cost": "",
+  "gross_margin": "",
+  "inventory": {
+    "total": "",
+    "by_color": {},
+    "by_size": {}
+  },
+  "materials": "",
+  "fit": "",
+  "colors": [],
+  "sizes": [],
+  "key_selling_points": [],
+  "wearing_scenarios": [],
+  "body_type_fit": [],
+  "risks_to_explain": [
+    "是否偏大偏小",
+    "是否透",
+    "是否易皱",
+    "是否有弹力",
+    "是否可能色差"
+  ],
+  "current_assets": {
+    "model_photos": false,
+    "detail_photos": false,
+    "try_on_videos": false,
+    "buyer_reviews": false
+  },
+  "target_metrics": {
+    "click_rate": "",
+    "conversion_rate": "",
+    "refund_rate": "",
+    "sell_through": ""
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "platform": "淘宝/天猫",
+  "task": "新建标题/标题改写/推广标题",
+  "brand": "鹿高高（可选）",
+  "series": "轻序/雅序/臻序/臻藏（可选）",
+  "product": {
+    "category": "",
+    "price": null,
+    "material_and_composition": "",
+    "fit_and_design": "",
+    "color": "",
+    "season": "",
+    "style": "",
+    "target_audience": "",
+    "primary_scene": ""
+  },
+  "keyword_rules": {
+    "allowed_sources": ["title_and_paid"],
+    "must_include": [],
+    "banned_words": [],
+    "brand_word_rule": "",
+    "female_character_limit": null,
+    "color_rule": ""
+  },
+  "title_rule": {
+    "max_characters": 60,
+    "must_fill_exact_length": false,
+    "counting_rule": "中文=2；英文/数字/标点/空格=1",
+    "output_count": 3
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "市场需求信号挖掘"
+  short_description: "从公开网络发现真实消费痛点、付费信号并完成需求聚类评分"
+  default_prompt: "使用 $mine-market-demand-signals 挖掘指定市场的真实消费者需求并输出机会榜。"

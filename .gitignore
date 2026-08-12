@@ -1,0 +1,17 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python cache and generated outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example

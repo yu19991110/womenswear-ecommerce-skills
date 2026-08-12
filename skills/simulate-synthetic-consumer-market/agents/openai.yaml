@@ -1,0 +1,4 @@
+interface:
+  display_name: "虚拟消费者市场模拟"
+  short_description: "用固定二万人合成消费者队列验证购买漏斗、价格接受与购买阻力"
+  default_prompt: "使用 $simulate-synthetic-consumer-market 对候选商品执行固定二万人购买与价格模拟。"

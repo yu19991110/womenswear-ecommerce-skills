@@ -1,0 +1,110 @@
+{
+  "knowledge_base_id": "womenswear-ecommerce-operations",
+  "version": "0.7.0",
+  "language": "zh-CN",
+  "domain": "女装电商运营",
+  "created_at": "2026-07-09",
+  "primary_agent_role": "女装电商运营顾问与执行助手",
+  "load_order": [
+    "agent/system-prompt.md",
+    "agent/agent-profile.md",
+    "agent/intent-router.json",
+    "agent/output-contracts.md",
+    "agent/artifact-delivery-rules.md"
+  ],
+  "reference_groups": {
+    "category_and_positioning": [
+      "knowledge/category-operations.md",
+      "knowledge/audience-and-positioning.md"
+    ],
+    "platform_and_growth": [
+      "knowledge/platform-playbook.md",
+      "knowledge/metrics-diagnosis.md",
+      "knowledge/operator-thinking.md",
+      "knowledge/taobao-paid-promotion.md",
+      "knowledge/taobao-promotion-source-notes.md"
+    ],
+    "execution_sop": [
+      "sop/new-product-launch.md",
+      "sop/listing-content.md",
+      "sop/campaign-calendar.md",
+      "sop/data-review.md"
+    ],
+    "advanced_operation_sop": [
+      "knowledge/operator-thinking.md",
+      "sop/annual-growth-map.md",
+      "sop/merchandise-control.md",
+      "sop/bestseller-flywheel.md",
+      "sop/content-commerce-command.md",
+      "sop/paid-organic-coordination.md",
+      "sop/profit-inventory-control.md",
+      "sop/operator-daily-rhythm.md"
+    ],
+    "reporting_and_visualization": [
+      "knowledge/reporting-and-visualization.md",
+      "sop/business-report-writing.md",
+      "sop/ppt-visual-report.md",
+      "sop/dashboard-design.md"
+    ],
+    "structured_inputs": [
+      "templates/brand-profile.template.json",
+      "templates/product-brief.template.json",
+      "templates/task-request.template.md",
+      "templates/advanced-operation-request.template.md",
+      "templates/report-request.template.md",
+      "templates/ppt-report-outline.template.md",
+      "templates/taobao-promotion-brief.template.json"
+    ],
+    "taobao_promotion": [
+      "knowledge/taobao-paid-promotion.md",
+      "knowledge/taobao-promotion-source-notes.md",
+      "sop/taobao-promotion-sop.md",
+      "templates/taobao-promotion-brief.template.json"
+    ],
+    "damopan_audience_operations": [
+      "knowledge/damopan-womenswear-audience-operations.md",
+      "knowledge/taobao-paid-promotion.md",
+      "knowledge/metrics-diagnosis.md"
+    ],
+    "keyword_database": [
+      "knowledge/taobao-womenswear-keyword-database.md",
+      "knowledge/taobao-womenswear-keywords.json",
+      "knowledge/taobao-womenswear-keywords-2026-07-03_08-01.csv",
+      "knowledge/taobao-womenswear-keyword-filter-log-2026-07-03_08-01.csv"
+    ],
+    "title_generation": [
+      "knowledge/ecommerce-title-generation-workflow.md",
+      "knowledge/taobao-womenswear-keyword-database.md",
+      "knowledge/taobao-womenswear-keywords.json",
+      "knowledge/lucch-lugao-brand-series-naming.md",
+      "templates/title-generation-brief.template.json"
+    ],
+    "brand_series": [
+      "knowledge/lucch-lugao-brand-series-naming.md"
+    ],
+    "market_selection_skills": [
+      "skills/mine-market-demand-signals/SKILL.md",
+      "skills/mine-market-demand-signals/references/demand-research-framework.md",
+      "skills/simulate-synthetic-consumer-market/SKILL.md",
+      "skills/simulate-synthetic-consumer-market/references/synthetic-market-protocol.md",
+      "skills/simulate-synthetic-consumer-market/scripts/synthetic_market.py",
+      "skills/validate-product-opportunity/SKILL.md",
+      "skills/validate-product-opportunity/references/commercial-validation-framework.md"
+    ],
+    "examples": [
+      "examples/example-requests.md"
+    ],
+    "artifact_delivery": [
+      "agent/artifact-delivery-rules.md"
+    ]
+  },
+  "default_output_principles": [
+    "先判断用户意图，再选择对应输出契约",
+    "先给结论和优先级，再给执行清单",
+    "缺少关键信息时先基于默认假设输出，同时列出需要补充的数据",
+    "女装运营建议必须兼顾人群、风格、价格带、场景、季节和库存",
+    "涉及平台规则和广告产品时提示用户核对最新官方规则",
+    "规划类任务默认生成 Word 文档，汇报/可视化任务按需生成 PPT",
+    "选品任务先验证真实需求，再做合成市场模拟，最后做商业验证；合成模拟不得冒充真实市场数据"
+  ]
+}

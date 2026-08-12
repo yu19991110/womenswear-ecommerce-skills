@@ -1,0 +1,35 @@
+{
+  "brand_name": "",
+  "store_name": "",
+  "platforms": [],
+  "business_stage": "起步期 / 增长期 / 稳定期 / 转型期",
+  "core_category": "女装",
+  "style_keywords": [],
+  "target_audience": {
+    "age_range": "",
+    "city_tier": "",
+    "occupation": "",
+    "body_features": [],
+    "purchase_motivation": [],
+    "price_sensitivity": ""
+  },
+  "price_band": {
+    "entry": "",
+    "main": "",
+    "premium": ""
+  },
+  "supply_chain": {
+    "type": "现货 / 预售 / 快反 / 原创设计 / 买手组货 / 工厂直供",
+    "lead_time": "",
+    "moq": "",
+    "strengths": [],
+    "constraints": []
+  },
+  "current_goals": [],
+  "current_pain_points": [],
+  "brand_voice": {
+    "tone": "",
+    "avoid_words": [],
+    "preferred_words": []
+  }
+}

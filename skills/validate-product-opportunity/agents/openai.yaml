@@ -1,0 +1,4 @@
+interface:
+  display_name: "商品机会商业验证"
+  short_description: "从竞品、供应链、利润与压力测试判断候选商品是否值得开发"
+  default_prompt: "使用 $validate-product-opportunity 对候选商品做商业验证并给出开发等级。"
